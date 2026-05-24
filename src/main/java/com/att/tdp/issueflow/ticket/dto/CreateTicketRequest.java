@@ -1,6 +1,7 @@
 package com.att.tdp.issueflow.ticket.dto;
 
 import com.att.tdp.issueflow.ticket.TicketPriority;
+import com.att.tdp.issueflow.ticket.TicketStatus;
 import com.att.tdp.issueflow.ticket.TicketType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -8,8 +9,6 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.time.Instant;
 
 @Getter
 @Setter
@@ -23,12 +22,16 @@ public class CreateTicketRequest {
     private String description;
 
     @NotNull
+    private TicketStatus status;
+
+    @NotNull
     private TicketPriority priority;
 
     @NotNull
     private TicketType type;
 
-    private Long assigneeId;
+    @NotNull
+    private Long projectId;
 
-    private Instant dueDate;
+    private Long assigneeId;
 }
