@@ -126,3 +126,72 @@ Include:
 - next recommended steps
 
 Do not modify application code.
+
+
+
+Prompt 6:
+Implement all JPA entities for IssueFlow.
+
+Create:
+
+1. User
+2. Project
+3. Ticket
+4. Comment
+5. Mention
+6. TicketDependency
+7. Attachment
+8. AuditLog
+
+Requirements:
+
+- Use JPA/Hibernate annotations
+- Use Lombok
+- Inherit from BaseEntity where appropriate
+- Use proper relationships (OneToMany, ManyToOne, etc.)
+- Add @Version to:
+  - Ticket
+  - Comment
+
+Project:
+- deleted flag for soft delete
+
+Ticket:
+- status
+- priority
+- type
+- dueDate
+- isOverdue
+- deleted flag
+- assignee
+- project
+
+Comment:
+- author
+- ticket
+
+TicketDependency:
+- ticket
+- blockedByTicket
+
+Mention:
+- comment
+- user
+
+Attachment:
+- ticket
+- filename
+- contentType
+- fileSize
+- filePath
+
+AuditLog:
+- action
+- actor
+- entityType
+- entityId
+- timestamp
+
+Do not create repositories, services or controllers yet.
+
+Show planned file changes before editing.
