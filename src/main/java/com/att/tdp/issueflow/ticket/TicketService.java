@@ -1,5 +1,6 @@
 package com.att.tdp.issueflow.ticket;
 
+import com.att.tdp.issueflow.dependency.TicketDependencyRepository;
 import com.att.tdp.issueflow.exception.BusinessRuleException;
 import com.att.tdp.issueflow.exception.ConflictException;
 import com.att.tdp.issueflow.exception.ResourceNotFoundException;
@@ -25,6 +26,7 @@ public class TicketService {
     private final TicketRepository ticketRepository;
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
+    private final TicketDependencyRepository ticketDependencyRepository;
 
     public TicketResponse createTicket(CreateTicketRequest request) {
         Project project = projectRepository.findByIdAndDeletedFalse(request.getProjectId())
@@ -83,6 +85,10 @@ public class TicketService {
             if (!ticket.getStatus().canTransitionTo(request.getStatus())) {
                 throw new BusinessRuleException(
                         "Cannot transition from " + ticket.getStatus() + " to " + request.getStatus());
+            }
+            if (request.getStatus() == TicketStatus.DONE &&
+                    ticketDependencyRepository.existsByTicketIdAndBlockedByStatusNot(id, TicketStatus.DONE)) {
+                throw new BusinessRuleException("Ticket has unresolved blockers and cannot transition to DONE");
             }
             ticket.setStatus(request.getStatus());
         }

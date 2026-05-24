@@ -587,3 +587,34 @@ Require version field during updates.
 Outcome:
 - Concurrent updates safely prevented
 - Conflicting edits return HTTP 409
+
+
+
+
+Implement Ticket Dependencies.
+
+Requirements:
+
+Endpoints:
+
+POST /tickets/{ticketId}/dependencies
+GET /tickets/{ticketId}/dependencies
+DELETE /tickets/{ticketId}/dependencies/{blockerId}
+
+Rules:
+
+- Both tickets must exist
+- Both tickets must belong to the same project
+- Prevent duplicate dependencies
+- A ticket cannot depend on itself
+- A ticket cannot transition to DONE if any blocker is not DONE
+
+Use existing Ticket and TicketDependency entities.
+
+Implement:
+
+- DTOs
+- Service
+- Controller
+
+
