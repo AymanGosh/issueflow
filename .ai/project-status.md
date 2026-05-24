@@ -196,3 +196,28 @@ Validated:
 - Duplicate prevention
 - Self-dependency prevention
 - Block DONE transition until blockers resolved
+
+
+
+## Completed
+
+- Infrastructure
+- User Management
+- Project Management
+- Ticket Management
+- Comment Management
+- Ticket Dependencies
+- Comment Mentions
+- Attachment Management
+
+## Verified
+
+### Attachments
+- Upload PNG
+- Upload JPEG
+- Upload PDF
+- Upload TXT
+- Reject unsupported file types
+- Reject oversized files
+- List ticket attachments
+- Delete attachment
