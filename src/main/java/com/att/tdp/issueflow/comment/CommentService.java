@@ -5,6 +5,7 @@ import com.att.tdp.issueflow.comment.dto.CreateCommentRequest;
 import com.att.tdp.issueflow.comment.dto.UpdateCommentRequest;
 import com.att.tdp.issueflow.exception.ConflictException;
 import com.att.tdp.issueflow.exception.ResourceNotFoundException;
+import com.att.tdp.issueflow.mention.MentionService;
 import com.att.tdp.issueflow.ticket.Ticket;
 import com.att.tdp.issueflow.ticket.TicketRepository;
 import com.att.tdp.issueflow.user.User;
@@ -24,6 +25,7 @@ public class CommentService {
     private final CommentRepository commentRepository;
     private final TicketRepository ticketRepository;
     private final UserRepository userRepository;
+    private final MentionService mentionService;
 
     public CommentResponse createComment(Long ticketId, CreateCommentRequest request) {
         Ticket ticket = ticketRepository.findByIdAndDeletedFalse(ticketId)
@@ -36,6 +38,8 @@ public class CommentService {
         comment.setTicket(ticket);
         comment.setAuthor(author);
         comment.setContent(request.getContent());
+
+        mentionService.syncMentions(comment);
 
         return CommentResponse.from(commentRepository.save(comment));
     }
@@ -60,6 +64,7 @@ public class CommentService {
         }
 
         comment.setContent(request.getContent());
+        mentionService.syncMentions(comment);
 
         return CommentResponse.from(commentRepository.save(comment));
     }

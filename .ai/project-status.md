@@ -132,3 +132,67 @@ jjwt-jackson:0.12.6 (runtime)
 - `UserController.java` — `GET/POST/PATCH/DELETE /users`
 
 **3. Then Project → Ticket → Comments in order** — each builds on the previous layer.
+
+
+
+
+
+
+
+
+## Completed
+
+- Infrastructure
+- User CRUD
+- Project CRUD
+- Ticket CRUD
+- Comment CRUD
+- Ticket Dependencies
+
+## Verified via Postman
+
+### User Management
+- Create User
+- Get User
+- Update User
+- Delete User
+- List Users
+
+### Project Management
+- Create Project
+- Get Project
+- Update Project
+- Delete Project
+- List Projects
+
+### Ticket Management
+- Create Ticket
+- Get Ticket
+- Update Ticket
+- Delete Ticket
+- List Tickets By Project
+
+Validated:
+- Status transitions
+- DONE protection
+- Optimistic locking
+
+### Comment Management
+- Create Comment
+- Get Comments
+- Update Comment
+- Delete Comment
+
+Validated:
+- Optimistic locking
+
+### Ticket Dependencies
+- Add Dependency
+- List Dependencies
+- Remove Dependency
+
+Validated:
+- Same-project restriction
+- Duplicate prevention
+- Self-dependency prevention
+- Block DONE transition until blockers resolved
