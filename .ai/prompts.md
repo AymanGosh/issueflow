@@ -667,3 +667,38 @@ Requirements:
 - Persist mentions only
 
 Show planned file changes before editing.
+
+
+
+
+Planning Mode:
+
+Design JWT Authentication for IssueFlow.
+
+Requirements:
+
+Endpoints:
+
+POST /auth/login
+POST /auth/logout
+GET /auth/me
+
+Requirements:
+
+- Spring Security
+- JWT authentication
+- BCrypt password hashing
+- Persistent token revocation support
+- Protect all endpoints except login
+- Existing User entity already contains:
+  username, password, email, fullName, role
+
+Show:
+
+1. Package structure
+2. DTOs
+3. SecurityConfig design
+4. Filter chain
+5. JWT claims
+6. Revoked token design
+7. Database changes
