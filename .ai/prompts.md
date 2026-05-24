@@ -618,3 +618,52 @@ Implement:
 - Controller
 
 
+Implement Comment Mentions feature.
+
+Requirements:
+
+When a comment contains:
+
+@username
+
+the system should:
+
+1. Find matching users by username
+2. Matching is case-insensitive
+3. Create Mention records
+4. Associate the mentioned user with the comment
+
+Features:
+
+GET /users/{userId}/mentions
+
+Returns all comments where the user was mentioned.
+
+Newest comments first.
+
+Comment responses must include:
+
+mentionedUsers:
+[
+  {
+    "id": 1,
+    "username": "john",
+    "fullName": "John Doe"
+  }
+]
+
+On comment update:
+
+- Re-evaluate mentions
+- Create newly added mentions
+- Remove deleted mentions
+
+Requirements:
+
+- Use existing User, Comment and Mention entities
+- Use existing repositories when possible
+- Keep implementation simple
+- Do not implement notifications
+- Persist mentions only
+
+Show planned file changes before editing.
