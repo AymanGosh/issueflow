@@ -112,3 +112,17 @@ Requirements:
 Do not make any other architectural changes.
 
 Show planned file modifications before editing.
+
+
+Prompt 5:
+Create or update .ai/project-status.md.
+
+Include:
+
+- completed work
+- architectural decisions
+- implemented files
+- pending tasks
+- next recommended steps
+
+Do not modify application code.
