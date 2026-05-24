@@ -195,3 +195,34 @@ AuditLog:
 Do not create repositories, services or controllers yet.
 
 Show planned file changes before editing.
+
+
+
+Prompt 7:
+Generate Spring Data JPA repositories for all entities.
+
+Create repositories for:
+
+- User
+- Project
+- Ticket
+- Comment
+- Mention
+- TicketDependency
+- Attachment
+- AuditLog
+
+Add custom query methods needed for:
+
+- find tickets by project
+- workload calculation
+- soft deleted entities
+- dependency lookup
+- mentions lookup
+- audit filtering
+
+Keep repositories focused and simple.
+
+Do not create services or controllers.
+
+Show planned file changes before editing.
