@@ -226,3 +226,364 @@ Keep repositories focused and simple.
 Do not create services or controllers.
 
 Show planned file changes before editing.
+
+
+
+
+
+
+
+
+
+
+
+# AI Prompt Summary
+
+This document summarizes the significant AI prompts used during development of the IssueFlow project.
+
+---
+
+# Project Analysis & Architecture
+
+## Architecture Analysis
+
+Purpose:
+Analyze the assignment requirements and propose a project architecture.
+
+Prompt Summary:
+- Review the assignment
+- Design entities and relationships
+- Propose package structure
+- Define implementation phases
+- Define testing strategy
+
+Outcome:
+- architecture.md
+- project-status.md
+- implementation roadmap
+
+---
+
+# Infrastructure
+
+## Infrastructure Layer
+
+Purpose:
+Create common infrastructure components shared across the application.
+
+Prompt Summary:
+Implement:
+
+- BaseEntity
+- JPA Auditing
+- ErrorResponse DTO
+- GlobalExceptionHandler
+- ResourceNotFoundException
+- BusinessRuleException
+- ConflictException
+
+Outcome:
+- Common exception handling
+- Auditing support
+- Standardized API error responses
+
+---
+
+# Domain Enums
+
+## Enum Creation
+
+Purpose:
+Create all project enums.
+
+Prompt Summary:
+Implement:
+
+- UserRole
+- TicketStatus
+- TicketPriority
+- TicketType
+
+Outcome:
+- Shared domain enums
+- Validation of allowed values
+
+---
+
+# Database Configuration
+
+## Database Strategy Review
+
+Purpose:
+Evaluate schema management strategy.
+
+Prompt Summary:
+Compare:
+
+- JPA-generated schema
+- schema.sql ownership
+
+Outcome:
+- Hibernate schema generation retained
+- SQL initialization disabled
+
+---
+
+# Domain Model
+
+## Entity Implementation
+
+Purpose:
+Create all JPA entities and relationships.
+
+Prompt Summary:
+Implement:
+
+- User
+- Project
+- Ticket
+- Comment
+- Mention
+- Attachment
+- AuditLog
+- TicketDependency
+
+Requirements:
+- JPA relationships
+- Lombok
+- Auditing support
+- Optimistic locking via @Version
+
+Outcome:
+- Complete domain model
+
+---
+
+# Repository Layer
+
+## Repository Implementation
+
+Purpose:
+Create persistence layer.
+
+Prompt Summary:
+Generate repositories for all entities.
+
+Requirements:
+- CRUD support
+- Custom lookup queries
+- Project/ticket lookup methods
+
+Outcome:
+- Spring Data JPA repositories
+
+---
+
+# User Management
+
+## User CRUD Design
+
+Purpose:
+Design User Management feature.
+
+Prompt Summary:
+Explain:
+
+- DTOs
+- Service methods
+- Endpoints
+- Validation rules
+- Error scenarios
+
+Outcome:
+- CRUD design before implementation
+
+---
+
+## User DTOs
+
+Purpose:
+Create request/response objects.
+
+Prompt Summary:
+Implement:
+
+- CreateUserRequest
+- UpdateUserRequest
+- UserResponse
+
+Outcome:
+- Validated API contracts
+
+---
+
+## User Service
+
+Purpose:
+Implement business logic.
+
+Prompt Summary:
+Implement:
+
+- createUser
+- getUserById
+- getAllUsers
+- updateUser
+- deleteUser
+
+Rules:
+- unique username
+- unique email
+
+Outcome:
+- User business layer
+
+---
+
+## User Controller
+
+Purpose:
+Expose REST endpoints.
+
+Prompt Summary:
+Implement:
+
+POST /users
+GET /users/{id}
+GET /users
+PUT /users/{id}
+DELETE /users/{id}
+
+Outcome:
+- Fully working User CRUD
+
+---
+
+# Project Management
+
+## Project CRUD
+
+Purpose:
+Implement project management functionality.
+
+Prompt Summary:
+Implement:
+
+- Create Project
+- Get Project
+- Get All Projects
+- Update Project
+- Delete Project
+
+Rules:
+- ownerId must reference existing User
+
+Outcome:
+- Fully working Project CRUD
+
+---
+
+# Ticket Management
+
+## Ticket CRUD Design
+
+Purpose:
+Design ticket lifecycle and business rules.
+
+Prompt Summary:
+Explain:
+
+- DTOs
+- Service methods
+- Validation rules
+- Status transitions
+- Optimistic locking
+
+Outcome:
+- Ticket implementation plan
+
+---
+
+## Ticket Management Implementation
+
+Purpose:
+Implement ticket business logic.
+
+Prompt Summary:
+Implement:
+
+- Create Ticket
+- Get Ticket
+- Update Ticket
+- Delete Ticket
+- Get Tickets By Project
+
+Rules:
+
+Status flow:
+
+TODO
+→ IN_PROGRESS
+→ IN_REVIEW
+→ DONE
+
+Restrictions:
+
+- No backward transitions
+- DONE tickets cannot be modified
+- projectId must exist
+- assigneeId must exist if provided
+
+Outcome:
+- Working ticket lifecycle management
+
+---
+
+# Comment Management
+
+## Comment CRUD
+
+Purpose:
+Implement ticket comments.
+
+Prompt Summary:
+Implement:
+
+- Add Comment
+- Get Ticket Comments
+- Update Comment
+- Delete Comment
+
+Rules:
+
+- ticketId must exist
+- authorId must exist
+- optimistic locking using @Version
+
+Outcome:
+- Fully working Comment Management
+
+---
+
+# Concurrency Handling
+
+## Optimistic Locking
+
+Purpose:
+Prevent concurrent modifications.
+
+Prompt Summary:
+Use:
+
+@Version
+
+on:
+
+- Ticket
+- Comment
+
+Require version field during updates.
+
+Outcome:
+- Concurrent updates safely prevented
+- Conflicting edits return HTTP 409
